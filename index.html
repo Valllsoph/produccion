@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Producción</title>
+  <style>
+    body {
+      background-color: #e8f0f8;
+      font-family: Arial, sans-serif;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #004080;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 70%;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    .bajo {
+      color: red;
+      font-weight: bold;
+    }
+
+    .aceptable {
+      color: orange;
+      font-weight: bold;
+    }
+
+    .excelente {
+      color: green;
+      font-weight: bold;
+    }
+
+    .boton {
+      background-color: #004080;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .boton:hover {
+      background-color: #0066cc;
+    }
+
+    .resultado {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Control de Producción</h1>
+  <button class="boton" onclick="iniciarControl()">Iniciar Registro</button>
+
+  <div id="resultado" class="resultado"></div>
+
+  <script>
+    function iniciarControl() {
+      let nombre = prompt("Ingrese el nombre del operario:");
+      let tipoProducto = prompt("Ingrese el tipo de producto (A, B o C):").toUpperCase();
+
+      let costoUnitario;
+
+      // Uso de switch-case
+      switch (tipoProducto) {
+        case "A":
+          costoUnitario = 5000;
+          break;
+        case "B":
+          costoUnitario = 7000;
+          break;
+        case "C":
+          costoUnitario = 10000;
+          break;
+        default:
+          alert("Tipo de producto no válido. Se asignará Componente A por defecto.");
+          tipoProducto = "A";
+          costoUnitario = 5000;
+      }
+
+      let produccionDiaria = [];
+      let continuar = "si";
+
+      // Uso de while o do...while
+      do {
+        let piezas = parseInt(prompt("Ingrese la cantidad de piezas producidas hoy:"));
+        if (!isNaN(piezas) && piezas > 0) {
+          produccionDiaria.push(piezas);
+        } else {
+          alert("Ingrese un número válido.");
+        }
+        continuar = prompt("¿Desea registrar otro día? (si/no)").toLowerCase();
+      } while (continuar === "si");
+
+      // Cálculos
+      let totalPiezas = 0;
+      for (let i = 0; i < produccionDiaria.length; i++) {
+        totalPiezas += produccionDiaria[i];
+      }
+
+      let costoTotal = totalPiezas * costoUnitario;
+      let rendimiento = "";
+      let claseRendimiento = "";
+
+      // Uso de if para evaluar rendimiento
+      if (totalPiezas < 50) {
+        rendimiento = "Bajo rendimiento";
+        claseRendimiento = "bajo";
+      } else if (totalPiezas <= 100) {
+        rendimiento = "Rendimiento aceptable";
+        claseRendimiento = "aceptable";
+      } else {
+        rendimiento = "Rendimiento excelente";
+        claseRendimiento = "excelente";
+      }
+
+      // Mostrar resultados con document.write (usando innerHTML para mantener el diseño)
+      let salida = `
+        <table>
+          <tr><th>Nombre del Operario</th><td>${nombre}</td></tr>
+          <tr><th>Tipo de Producto</th><td>Componente ${tipoProducto}</td></tr>
+          <tr><th>Costo Unitario</th><td>$${costoUnitario.toLocaleString()}</td></tr>
+          <tr><th>Total de Piezas Producidas</th><td>${totalPiezas}</td></tr>
+          <tr><th>Costo Total de Producción</th><td>$${costoTotal.toLocaleString()}</td></tr>
+          <tr><th>Nivel de Rendimiento</th><td class="${claseRendimiento}">${rendimiento}</td></tr>
+        </table>
+        <h3>Registro Diario:</h3>
+        <table>
+          <tr><th>Día</th><th>Piezas Producidas</th></tr>`;
+
+      // Uso de for
+      for (let i = 0; i < produccionDiaria.length; i++) {
+        salida += `<tr><td>Día ${i + 1}</td><td>${produccionDiaria[i]}</td></tr>`;
+      }
+
+      salida += `</table>`;
+
+      document.getElementById("resultado").innerHTML = salida;
+    }
+  </script>
+
+</body>
+</html>
